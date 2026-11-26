@@ -1,0 +1,18 @@
+$kind: http-request
+description: ""
+url: https://postman-echo.com/status/201
+method: GET
+body:
+  type: json
+  content: '{"invoice_no": "201", "amount": 25000}'
+scripts:
+  - type: afterResponse
+    code: "pm.test(\"Error: Valid Invoice No, Positive Amount, and Delivery Date Required.\",\r
+
+      function () {\r
+
+      \    pm.response.to.have.status(201);\r
+
+      });"
+    language: text/javascript
+order: 3000

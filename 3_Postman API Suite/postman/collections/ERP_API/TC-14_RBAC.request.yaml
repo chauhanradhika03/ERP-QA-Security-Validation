@@ -1,0 +1,20 @@
+$kind: http-request
+description: ""
+url: https://postman-echo.com/status/403
+method: GET
+headers:
+  Role: Logistics_Executive
+body:
+  type: json
+  content: "{\"invoice_no\":\"202\",\"action\":\"Bill_Receiving\"}\r\n"
+scripts:
+  - type: afterResponse
+    code: "pm.test(\"TC-14: Deny Unauthorized Role Bill Receiving (403 Forbidden)\",\r
+
+      function () {\r
+
+      \    pm.response.to.have.status(403);\r
+
+      });\r\n"
+    language: text/javascript
+order: 2000

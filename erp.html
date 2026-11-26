@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>ERP - Logistics & Billing Portal</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 30px; background: #f4f6f9; }
+    .card { background: #fff; padding: 20px; margin-bottom: 20px; border-radius: 6px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+    input, select, button { padding: 8px; margin: 5px 0; width: 100%; max-width: 350px; display: block; }
+    button { background: #0056b3; color: #fff; border: none; cursor: pointer; font-weight: bold; }
+    button:disabled { background: #ccc; cursor: not-allowed; }
+    .error { color: red; font-size: 13px; }
+    .badge { padding: 4px 8px; border-radius: 4px; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <h2>Enterprise Resource Planning (Logistics & Billing)</h2>
+  <div class="card">
+    <label>Active User Role:</label>
+    <select id="roleSelect" onchange="updateUI()">
+      <option value="Logistics">Logistics Executive (Delivery & POD)</option>
+      <option value="Billing">Billing Clerk (Invoice & Dispatch)</option>
+      <option value="Approver">Department Approver (Bill Forwarding)</option>
+      <option value="Accounts">Accounts Receiver (Bill Receiving)</option>
+    </select>
+  </div>
+
+  <div class="card">
+    <h3>1. Delivery & Invoice Entry</h3>
+    <input type="text" id="invNo" placeholder="Invoice Number">
+    <input type="number" id="invAmt" placeholder="Invoice Amount (INR)">
+    <input type="date" id="delDate">
+    <button id="btnCreate" onclick="createBill()">Save Entry</button>
+    <p id="formErr" class="error"></p>
+  </div>
+
+  <div class="card">
+    <h3>2. Proof of Delivery (POD) & Billing Workflow</h3>
+    <p>Current Invoice: <b id="dispInv">None</b> | Amount: <b id="dispAmt">0</b> | Stage: <span id="dispStage" class="badge">Not Created</span></p>
+    <label>POD Remark:</label>
+    <select id="podRemark">
+      <option value="Pending">Pending</option>
+      <option value="Good">Good (Intact Condition)</option>
+      <option value="Bad">Bad (Damaged / Shortage)</option>
+    </select>
+    <input type="text" id="podNotes" placeholder="Enter Remark">
+    <button id="btnPod" onclick="savePOD()">Update POD Remark</button>
+    <hr>
+    <button id="btnDispatch" onclick="nextStage('Dispatched')">Bill Dispatch</button>
+    <button id="btnForward" onclick="nextStage('Forwarded')">Bill Forwarding</button>
+    <button id="btnReceive" onclick="nextStage('Received')">Bill Receiving</button>
+    <p id="wfMsg" class="error"></p>
+    <div id="auditOutput"></div>
+  </div>
+
+  <script>
+    let bill = { inv: "", amt: 0, pod: "Pending", stage: "None" };
+    function createBill() {
+      let inv = document.getElementById("invNo").value.trim();
+      let amt = parseFloat(document.getElementById("invAmt").value);
+      let dt = document.getElementById("delDate").value;
+      if (!inv || isNaN(amt) || amt <= 0 || !dt) {
+        document.getElementById("formErr").innerText = "Error: Valid Invoice No, Positive Amount, and Delivery Date Required.";
+        return;
+      }
+      document.getElementById("formErr").innerText = "";
+      bill = { inv: inv, amt: amt, pod: "Pending", stage: "Created" };
+      render();
+    }
+    function savePOD() {
+      if (bill.stage === "None") return;
+      bill.pod = document.getElementById("podRemark").value;
+      // for AppSec testing:
+      document.getElementById("auditOutput").innerText = "POD Note: " + document.getElementById("podNotes").value;
+      render();
+    }
+    function nextStage(target) {
+      let err = document.getElementById("wfMsg");
+      err.innerText = "";
+      if (target === "Dispatched") {
+        if (bill.pod !== "Good") { err.innerText = "Blocked: POD Remark must be 'Good' before Bill Dispatch."; return; }
+        if (bill.stage !== "Created") { err.innerText = "Blocked: Invalid state transition."; return; }
+      }
+      if (target === "Forwarded" && bill.stage !== "Dispatched") { err.innerText = "Blocked: Bill must be Dispatched first."; return; }
+      if (target === "Received" && bill.stage !== "Forwarded") { err.innerText = "Blocked: Bill must be Forwarded first."; return; }
+      bill.stage = target;
+      render();
+    }
+    function render() {
+      document.getElementById("dispInv").innerText = bill.inv;
+      document.getElementById("dispAmt").innerText = bill.amt;
+      document.getElementById("dispStage").innerText = bill.stage + " (POD: " + bill.pod + ")";
+    }
+  </script>
+</body>
+</html>

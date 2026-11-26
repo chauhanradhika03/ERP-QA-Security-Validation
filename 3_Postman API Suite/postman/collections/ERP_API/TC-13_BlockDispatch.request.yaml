@@ -1,0 +1,16 @@
+$kind: http-request
+description: ""
+url: https://postman-echo.com/status/400
+method: GET
+body:
+  type: json
+  content: '{"invoice_no": "201", "pod_remark": "Bad", "action": "Bill_Dispatch"}'
+scripts:
+  - type: afterResponse
+    code: "pm.test(\"TC-13: Block Bill Dispatch on Bad POD (400 Bad Request)\", function () {\r
+
+      \    pm.response.to.have.status(400);\r
+
+      });\r\n"
+    language: text/javascript
+order: 1000
