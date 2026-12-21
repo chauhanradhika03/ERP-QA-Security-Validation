@@ -65,7 +65,7 @@ During execution, **3 high-impact defects** were uncovered, logged in the Defect
 
 ### QA Dashboard and Test Matrix
 [Test Case Summary]
-<img width="1920" height="747" alt="13_Test Case Summary" src="https://github.com/user-attachments/assets/7d68c79d-5eba-4593-a182-822351c53f8f" />
+<img width="1920" height="747" alt="14_Test Case Summary" src="https://github.com/user-attachments/assets/1630679a-f80d-404a-8cc3-484abd9a75a5" />
 
 ### Functional and Business Logic Validation
 * **POD "Bad" Dispatch Block (TC-05):** Verifies the ERP prevents dispatching bills when delivery remarks are marked Bad. Invoice-102 with POD Remark set to Bad, showing the red error message: "Blocked: POD Remark must be 'Good' before Bill Dispatch". Proves negative business logic and state restrictions.
@@ -85,7 +85,7 @@ During execution, **3 high-impact defects** were uncovered, logged in the Defect
 * **Postman API & RBAC Assertions (TC-13 and TC-14):** Automated status code verification for "400 Bad Request" (Bad POD) and "403 Forbidden" (Unauthorized Role). Proves low-code API validation and RBAC status code testing.
 
 [Postman Assertions]
-04_Execution_Screenshots/09_TC13_TC14_Postman_API_Assertions.png
+<img width="1920" height="1080" alt="13_Postman (400,403 Request)" src="https://github.com/user-attachments/assets/f644a439-27df-4669-a502-c2d0761385c4" />
   
 * **Stored XSS Proof of Concept (BUG-002 / TC-15):** Unsanitized payload execution in the POD Remark Notes field prior to ".innerText" remediation. The browser alert box ("XSS") triggered after entering "img src=x onerror=alert(XSS)". Visual evidence for BUG-002 (OWASP Top 10 Cross-Site Scripting).
 
