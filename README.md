@@ -27,13 +27,13 @@ This project validates the functional accuracy, state-machine integrity, and web
 
 ```
 ERP-QA-Portfolio/
-├── 01_Test Documentation/
+├── 1_Test Documentation/
 │   └── Test Plan & QA Report.docx      # Detailed quality assurance strategy, scope, test methodologies with execution summary
-├── 02_Bug Reports/
+├── 2_Bug Reports/
     └── Test Case & Bug Track.xlsx      # 4 Tab Workbook: Dashboard, Test Cases, Bug Tracking, Requirement Matrix
-├── 03_Postman API Suite/
+├── 3_Postman API Suite/
 │   └── ERP_API                         # Automated Postman assertions (HTTP 201, 400, 403)
-├── 04_Execution Screenshots/           # Visual evidence of test passes, defects & DevTools audits
+├── 4_Execution Screenshots/           # Visual evidence of test passes, defects & DevTools audits
 ├── erp.html                            # Interactive single-page ERP testbed
 ```
 
