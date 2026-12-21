@@ -61,26 +61,30 @@ During execution, **3 high-impact defects** were uncovered, logged in the Defect
 | **BUG-002** | TC-15 | **High** | Stored Cross-Site Scripting (XSS) in POD Notes (img src=x onerror=alert(...)). | User notes rendered via unescaped .innerHTML. Patched to .innerText and verified via Sanity test (TC-17). | **Verified Fixed** |
 | **BUG-003** | TC-16 | **High** | Client-side JavaScript variable tampering (bill.pod = 'Good') bypasses Bad POD dispatch block. | Workflow state stored in mutable client-side JS variables. Move state validation to backend APIs. | **Open** |
 
-## 5. Execution & Evidence Gallery
+## 5. Execution Evidence
 
-### Master QA Dashboard & Test Matrix
-![Master Test Case Summary](04_Execution_Screenshots/10_Master_Test_Case_Summary_Excel.png)
+### QA Dashboard and Test Matrix
+![Test Case Summary](<img width="1920" height="747" alt="13_Test Case Summary" src="https://github.com/user-attachments/assets/7d68c79d-5eba-4593-a182-822351c53f8f" />
+)
 
-### Functional & Business Logic Validation
-* **POD "Bad" Dispatch Block (`TC-05`):** Verifies the ERP prevents dispatching bills when delivery remarks are marked `Bad`.
-  ![POD Bad Block](04_Execution_Screenshots/02_TC05_POD_Bad_Dispatch_Blocked.png)
-* **End-to-End Billing Lifecycle (`TC-07`):** Confirms sequential transition from `Created` → `Dispatched` → `Forwarded` → `Received`.
-  ![End to End Received](04_Execution_Screenshots/03_TC07_EndToEnd_Bill_Received.png)
+### Functional and Business Logic Validation
+* **POD "Bad" Dispatch Block (TC-05):** Verifies the ERP prevents dispatching bills when delivery remarks are marked Bad. Invoice-102 with POD Remark set to Bad, showing the red error message: "Blocked: POD Remark must be 'Good' before Bill Dispatch". Proves negative business logic and state restrictions.
+![Bad POD Block](<img width="1920" height="1080" alt="3_BadPOD DispatchBlocked" src="https://github.com/user-attachments/assets/0cd35543-3ca5-4fdf-8644-5acf0fab8d44" />
+)
+* **End-to-End Billing Lifecycle (TC-07):** Confirms sequential transition from Created -> Dispatched -> Forwarded -> Received. Invoice-101 showing the final completed status Stage: Received (POD: Good) after completing Dispatch, Forwarding, and Receiving.
+![End to End Received](<img width="1920" height="1080" alt="4_EndToEnd Flow(1)" src="https://github.com/user-attachments/assets/af621016-8de3-4922-9486-e3057dc26430" />)
+(<img width="1920" height="1080" alt="5_EndToEnd Flow(2)" src="https://github.com/user-attachments/assets/c66d6588-b733-4fc4-9c83-e0df90062c01" />)
 
-### API Assertions & Web Security Findings
-* **Postman API & RBAC Assertions (`TC-13` & `TC-14`):** Automated status code verification for `400 Bad Request` (Bad POD) and `403 Forbidden` (Unauthorized Role).
-  ![Postman Assertions](04_Execution_Screenshots/09_TC13_TC14_Postman_API_Assertions.png)
-* **Stored XSS Proof of Concept (`BUG-002` / `TC-15`):** Unsanitized payload execution in the POD Inspector Notes field prior to `.innerText` remediation.
-  ![XSS Vulnerability](04_Execution_Screenshots/06_TC15_BUG002_XSS_Alert_Popup.png)
-* **Chrome DevTools State Tampering (`BUG-003` / `TC-16`):** Demonstrating client-side state bypass via DevTools Console.
-  ![DevTools Tampering](04_Execution_Screenshots/07_TC16_BUG003_DevTools_Console_Tampering.png)
 
-## 6. Tools & Skills Demonstrated
+### API Assertions and Web Security Findings
+* **Postman API & RBAC Assertions (TC-13 and TC-14):** Automated status code verification for "400 Bad Request" (Bad POD) and "403 Forbidden" (Unauthorized Role). Proves low-code API validation and RBAC status code testing.
+![Postman Assertions](04_Execution_Screenshots/09_TC13_TC14_Postman_API_Assertions.png)
+* **Stored XSS Proof of Concept (BUG-002 / TC-15):** Unsanitized payload execution in the POD Remark Notes field prior to ".innerText" remediation. The browser alert box ("XSS") triggered after entering "img src=x onerror=alert(...)". Visual evidence for BUG-002 (OWASP Top 10 Cross-Site Scripting).
+![XSS Vulnerability](<img width="1920" height="1080" alt="9_XSS Alert" src="https://github.com/user-attachments/assets/4cea9242-cec2-42af-b736-24ddd433f817" />)
+* **Chrome DevTools State Tampering (BUG-003 / TC-16):** Demonstrating client-side state bypass via DevTools Console by running "bill.pod = 'Good'; render();" to bypass a Bad POD block.
+![DevTools Tampering](<img width="1920" height="1080" alt="10_DevTools Console Tampering" src="https://github.com/user-attachments/assets/73650bc9-cf1c-4eb9-9723-2ac2e847fb82" />)
+
+## 6. Tools and Skills Demonstrated
 * **QA Methodologies:** Test Planning, Test Case Design, Requirement Traceability Matrix (RTM), Smoke, Sanity, Functional, Boundary Value Analysis, and Regression Testing.
 * **API Testing:** Postman Desktop (payload validation, automated JavaScript response assertions).
 * **Application Security (AppSec):** OWASP Top 10 (XSS), Role-Based Access Control (RBAC), and Chrome DevTools DOM/Console inspection.
