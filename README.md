@@ -29,7 +29,7 @@ This project validates the functional accuracy, state-machine integrity, and web
 ERP-QA-Portfolio/
 ├── 1_Test Documentation/
 │   └── Test Plan.docx                  # Detailed quality assurance strategy, scope, test methodologies with execution summary
-├── 2_Bug Reports/
+├── 2_Test Reports/
     └── Test Case & Bug Track.xlsx      # 4 Tab Workbook: Dashboard, Test Cases, Bug Tracking, Requirement Matrix
 ├── 3_Postman API Suite/
 │   └── ERP_API                         # Automated Postman assertions (HTTP 201, 400, 403)
@@ -58,7 +58,7 @@ During execution, **3 high-impact defects** were uncovered, logged in the Defect
 | Defect ID | Linked TC | Severity | Summary | Root Cause & Remediation | Status |
 | :--- | :---: | :---: | :--- | :--- | :---: |
 | **BUG-001** | TC-12 | **Critical** | UI fails to restrict Bill Receiving action for unauthorized Logistics Executive role. | Role switcher lacks UI access control and session token checks. Enforce RBAC on UI buttons and API endpoints. | **Open** |
-| **BUG-002** | TC-15 | **High** | Stored Cross-Site Scripting (XSS) in POD Notes (img src=x onerror=alert(...)). | User notes rendered via unescaped .innerHTML. Patched to .innerText and verified via Sanity test (TC-17). | **Verified Fixed** |
+| **BUG-002** | TC-15 | **High** | Stored Cross-Site Scripting (XSS) in POD Notes (img src=x onerror=alert('XSS')). | User notes rendered via unescaped .innerHTML. Patched to .innerText and verified via Sanity test (TC-17). | **Verified Fixed** |
 | **BUG-003** | TC-16 | **High** | Client-side JavaScript variable tampering (bill.pod = 'Good') bypasses Bad POD dispatch block. | Workflow state stored in mutable client-side JS variables. Move state validation to backend APIs. | **Open** |
 
 ## 5. Execution Evidence
@@ -87,7 +87,7 @@ During execution, **3 high-impact defects** were uncovered, logged in the Defect
 [Postman Assertions]
 <img width="1920" height="1080" alt="13_Postman (400,403 Request)" src="https://github.com/user-attachments/assets/f644a439-27df-4669-a502-c2d0761385c4" />
   
-* **Stored XSS Proof of Concept (BUG-002 / TC-15):** Unsanitized payload execution in the POD Remark Notes field prior to ".innerText" remediation. The browser alert box ("XSS") triggered after entering "img src=x onerror=alert(XSS)". Visual evidence for BUG-002 (OWASP Top 10 Cross-Site Scripting).
+* **Stored XSS Proof of Concept (BUG-002 / TC-15):** Unsanitized payload execution in the POD Remark Notes field prior to ".innerText" remediation. The browser alert box ("XSS") triggered after entering "img src=x onerror=alert('XSS')". Visual evidence for BUG-002 (OWASP Top 10 Cross-Site Scripting).
 
 [XSS Vulnerability]
 <img width="1920" height="1080" alt="9_XSS Alert" src="https://github.com/user-attachments/assets/4cea9242-cec2-42af-b736-24ddd433f817" />
